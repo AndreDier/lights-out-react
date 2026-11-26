@@ -1,7 +1,6 @@
 import Layout from '../components/Layout';
 import { ExploreBar, SectionBar, SubSectionBar } from '../components/SectionBar';
 import { asset } from '../lib/asset';
-import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const PRINCIPLES = [
   {
@@ -27,10 +26,8 @@ const PRINCIPLES = [
 ];
 
 export default function LearnMore() {
-  useDocumentTitle('Lights Out - Learn More');
-
   return (
-    <Layout heroTitle="Learn More">
+    <Layout title="Lights Out - Learn More" heroTitle="Learn More">
       <SectionBar />
       <section className="content-box">
         <h2 className="text-outline small-margin">What Is Artificial Light at Night?</h2>

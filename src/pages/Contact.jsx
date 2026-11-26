@@ -5,12 +5,10 @@ import Modal from '../components/Modal';
 import { SectionBar } from '../components/SectionBar';
 import { auth, db } from '../lib/firebase';
 import { asset } from '../lib/asset';
-import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 const EMPTY_FORM = { name: '', email: '', message: '' };
 
 export default function Contact() {
-  useDocumentTitle('Lights Out - Contact Us');
   const [form, setForm] = useState(EMPTY_FORM);
   const [sending, setSending] = useState(false);
   const [dialogMessage, setDialogMessage] = useState(null);
@@ -42,7 +40,7 @@ export default function Contact() {
   }
 
   return (
-    <Layout heroTitle="Contact Us">
+    <Layout title="Lights Out - Contact Us" heroTitle="Contact Us">
       <SectionBar />
       <section className="content-box" aria-label="Contact Us Form">
         <div className="form-container">

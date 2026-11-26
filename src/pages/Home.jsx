@@ -7,7 +7,6 @@ import { useAuth } from '../context/AuthContext';
 import { useErrorDialog } from '../context/ErrorDialogContext';
 import { asset } from '../lib/asset';
 import { isPopupDismissed, signInWithGoogle } from '../lib/firebase';
-import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 // All explore card images are sourced from Pexels.
 const EXPLORE_CARDS = [
@@ -35,7 +34,6 @@ const EXPLORE_CARDS = [
 ];
 
 export default function Home() {
-  useDocumentTitle('Project 5 - Lights Out');
   const { user, ready } = useAuth();
   const showError = useErrorDialog();
   const navigate = useNavigate();
@@ -63,7 +61,7 @@ export default function Home() {
   }
 
   return (
-    <Layout heroTitle="Lights Out">
+    <Layout title="Lights Out" heroTitle="Lights Out">
       <SectionBar />
       <section className="content-box" aria-label="Key light pollution statistics">
         <ul className="stat-list">

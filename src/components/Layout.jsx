@@ -25,7 +25,7 @@ const PASSWORD_HELP = {
 
 // Shared page shell: header (nav + hero), main content, footer and password dialog.
 export default function Layout({
-  title,
+  title = 'Lights Out',
   heroTitle,
   heroImage = DEFAULT_HERO.image,
   heroAlt = DEFAULT_HERO.alt,

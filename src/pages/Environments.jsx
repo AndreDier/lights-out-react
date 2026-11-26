@@ -6,7 +6,6 @@ import { SectionBar } from '../components/SectionBar';
 import { useErrorDialog } from '../context/ErrorDialogContext';
 import { asset } from '../lib/asset';
 import { useEnvironments } from '../lib/useEnvironments';
-import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 // Step-one cards. Their order must match the order of the documents in the
 // Firestore `environments` collection (card N opens environments[N]).
@@ -77,10 +76,6 @@ export default function Environments() {
   const environment = envIndex !== null ? environments?.[envIndex] : null;
   const animal = environment && animalIndex !== null ? environment.animals?.[animalIndex] : null;
 
-  useDocumentTitle(
-    animal?.endpoint?.title ?? environment?.title ?? 'Lights Out - Environments',
-  );
-
   function chooseEnvironment(index) {
     if (!environments?.[index]) return; // data not loaded yet
     setCardSizes(
@@ -99,6 +94,7 @@ export default function Environments() {
   }
 
   const hero = {
+    title: animal?.endpoint?.title ?? environment?.title ?? 'Lights Out - Environments',
     heroTitle: animal?.name ?? environment?.name ?? 'Environments',
     heroImage: environment?.heroImage ?? DEFAULT_HERO.image,
     heroAlt: environment?.heroAlt ?? DEFAULT_HERO.alt,
