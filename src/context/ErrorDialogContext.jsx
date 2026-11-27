@@ -1,9 +1,9 @@
 import { createContext, useCallback, useContext, useState } from 'react';
-import Modal from '../components/Modal';
+import MessageDialog from '../components/common/MessageDialog';
 
 const ErrorDialogContext = createContext(() => {});
 
-// App-wide error dialog. Call `showError(message)` from anywhere.
+// App-wide error dialog. Any component can call `showError(message)` via useErrorDialog().
 export function ErrorDialogProvider({ children }) {
   const [message, setMessage] = useState(null);
 
@@ -16,14 +16,17 @@ export function ErrorDialogProvider({ children }) {
   return (
     <ErrorDialogContext.Provider value={showError}>
       {children}
-      <Modal open={message !== null} onClose={close} label="error-message">
-        <p id="error-message">{message}</p>
-        <div className="sign-in-actions">
-          <button className="button" id="close-error-message" type="button" onClick={close}>
-            Close
-          </button>
-        </div>
-      </Modal>
+      <MessageDialog
+        open={message !== null}
+        onClose={close}
+        label="error-message"
+        message={message}
+        messageId="error-message"
+      >
+        <button className="button" id="close-error-message" type="button" onClick={close}>
+          Close
+        </button>
+      </MessageDialog>
     </ErrorDialogContext.Provider>
   );
 }

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import RequireAuth from './components/RequireAuth';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import RequireAuth from './components/auth/RequireAuth';
+import ScrollToTop from './components/layout/ScrollToTop';
 import { AuthProvider } from './context/AuthContext';
 import { ErrorDialogProvider } from './context/ErrorDialogContext';
 import Contact from './pages/Contact';
@@ -8,17 +8,9 @@ import Environments from './pages/Environments';
 import Home from './pages/Home';
 import LearnMore from './pages/LearnMore';
 
-// Scroll to the top on every route change, like a normal page load.
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
-  return null;
-}
-
 // HashRouter is used so the app works on GitHub Pages (a static host with no
-// server-side rewrites): URLs look like /7/#/environments and refreshes never 404.
+// server-side rewrites): URLs look like /10/#/environments and refreshes never 404.
+// Every page except Home is wrapped in RequireAuth (signed-in users only).
 export default function App() {
   return (
     <AuthProvider>
